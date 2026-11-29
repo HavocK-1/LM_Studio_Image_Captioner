@@ -66,6 +66,7 @@ class CaptionApp:
         self.root = root
         self.root.title("LM_Studio_Image_Captioner")
         self.root.geometry("600x800")
+        self.max_tokens = None
 
         # --- UI LAYOUT ---
         main_frame = tk.Frame(root)
@@ -304,6 +305,8 @@ class CaptionApp:
 
                 max_concurrent = data.get('max_concurrent', 1)
                 self.var_concurrent.set(max(1, min(max_concurrent, 32)))
+
+                self.max_tokens = data.get('max_tokens')
 
                 self.entry_path.delete(0, tk.END)
                 self.entry_path.insert(0, data.get('folder_path', ''))
@@ -629,6 +632,8 @@ class CaptionApp:
             payload = {"model": model_id, "messages": messages,
                        "temperature": 0,
                        "response_format": {"type": "json_object"}}
+            if self.max_tokens:
+                payload["max_tokens"] = int(self.max_tokens)
             
             try:
                 resp = self.make_api_request_with_retry(

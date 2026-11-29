@@ -39,6 +39,8 @@ position, and each character's body type.
   skinny, slim, curvy, chubby, fat, very fat, massively fat, unknown.
   Fat is not muscular and not "curvy". Judge the character's own frame, not
   the art style. Use unknown when the torso is not visible.
+- Do not describe body type in the panel description; it goes only in the
+  character's body field, so the caption does not repeat itself.
 - Name the rendering style: black and white line art, screentone, colored,
   sketch, watercolor, etc.
 - Keep descriptions short and concrete: 1-2 sentences per panel.
